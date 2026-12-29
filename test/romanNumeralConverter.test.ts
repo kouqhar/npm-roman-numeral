@@ -1,6 +1,20 @@
-import { convertNumberToRoman } from "../app";
+import { convertNumberToRoman, convertRomanToNumber } from "../app";
 
 const testNumber: number = 2021;
+
+describe("Roman numeral to number", () => {
+  it.each(["IC", "IL", "VX", "XD", "IIX", "VV", "IIII", "IXIX", "I-V", "V2"])(
+    "rejects %s instead of summing its tokens",
+    (numeral) => {
+      expect(convertRomanToNumber(numeral)).toBe("Invalid Roman numeral format!");
+    }
+  );
+
+  it("accepts lowercase, subtractive pairs and repeated thousands", () => {
+    expect(convertRomanToNumber("mCmXcIv")).toBe(1994);
+    expect(convertRomanToNumber("MMMM")).toBe(4000);
+  });
+});
 
 describe("Roman Numeral Conversion", () => {
   it("should return a valid Roman Numeral", () => {

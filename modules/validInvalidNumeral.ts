@@ -70,7 +70,7 @@ const numeralValidation = (numeral: string): string | NumeralValidationResult =>
         isLooseValid: validNumerals.length > 0,
 
         // Overall validity and if input can be processed
-        isValid: validNumerals.length > 1,
+        isValid: validNumerals.length > 0,
 
         // Checks if the input is empty
         isInputEmpty: numeral.length === 0,

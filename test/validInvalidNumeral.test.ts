@@ -4,6 +4,17 @@ import { NumeralValidationResult } from "../modules/types";
 const testNumber: string = "MMX3X2cV8b";
 
 describe("Roman Numeral Validation", () => {
+    it.each(["I", "V", "X", "L", "C", "D", "M", "IV", "IX", "XL", "XC", "CD", "CM"])(
+        "accepts the single token %s",
+        (token) => {
+            expect(numeralValidation(token)).toMatchObject({
+                isValid: true,
+                isStrictValid: true,
+                isLooseValid: true,
+            });
+        }
+    );
+
     // Only valid if there are no invalid inputs and at least one valid numeral
     it("should return false if there are no invalid inputs and at least one valid numeral", () => {
         const validator: string | NumeralValidationResult = numeralValidation(testNumber);

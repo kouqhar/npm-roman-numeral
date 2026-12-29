@@ -1,4 +1,5 @@
 import { roman, numbers } from "./algorithm/algorithm";
+import { convertNumberToRoman } from "./numberToRomanNumeral";
 
 const convertRomanToNumber = (numeral: string | boolean): string | number => {
   const regExp = /(CM|CD|XC|XL|IX|IV|[A-Z])/gi;
@@ -10,7 +11,8 @@ const convertRomanToNumber = (numeral: string | boolean): string | number => {
   if (typeof numeral !== "string")
     return "You must provide only valid strings!";
 
-  const expression = numeral.toUpperCase().match(regExp);
+  const normalized = numeral.toUpperCase();
+  const expression = normalized.match(regExp);
   if (!expression)
     return "Invalid Roman numeral format!";
 
@@ -29,7 +31,11 @@ const convertRomanToNumber = (numeral: string | boolean): string | number => {
     return `Provide a valid Roman character!\nCause ${pluralForm} invalid Roman numeral${pluralChar}: [ ${invalidNumbers.join(", ")} ]`;
   }
 
-  return validNumerals.reduce((acc, cur) => acc + cur, 0);
+  const total = validNumerals.reduce((acc, cur) => acc + cur, 0);
+  if (convertNumberToRoman(total) !== normalized)
+    return "Invalid Roman numeral format!";
+
+  return total;
 };
 
 export { convertRomanToNumber };
